@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{keyword}</title>
+<link href="/testdir/eddy/NYBG2012_FINAL/css/NYBG_2012_core.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/testdir/eddy/NYBG2012_FINAL/css/legacy_files/legacy.css"> 
+<!-- LEGACY NAV BEGIN -->
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/testdir/eddy/NYBG2012_FINAL/css/legacy_nav_files/content2_nav_absolution.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/testdir/eddy/NYBG2012_FINAL/css/legacy_nav_files/jquery-ui-1.7.2.custom.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/css/print.css">
+</head>
+<body>
+
+<div id="wrapper">
+  <header><!--/.header--> 
+</header>
+<!--/header-->
+  <!--<div id="second-tier"></div>-->
+	<div class="content"> 
+
+<!--JL, begin Global Msg.-->
+
+
+
+
+
+
+<!-- BEGIN LEGAZY CONTENT FRAME-->
+
+
+<div id="legacy-wrapper">
+  <div id="content"> 
+    <!-- BEGIN LEFT NAV -->
+    <ul id="left-nav">
+      <li>Holt # 11 15.10</li></ul>
+
+    <!-- END LEFT NAV -->
+    <div id="main-content">
+      <div id="sidebar"> 
+        <!-- BEGIN SIDEBAR -->
+        <!--<img src="/images/content/visit_content_winter.jpg" style="width: 173px; height: 237px;" alt="" />-->
+        <!-- END SIDEBAR --> 
+      </div>
+      <div id="text"> 
+        <!-- BEGIN MAIN CONTENT -->
+        <h1>{keyword} </h1>
+
+<p>{manytext_bing}<br></p>
+        </div>
+	</div>
+<!-- END MAIN CONTENT -->
+    </div>
+    </div>
+  </div>
+    
+  <!-- NEW FOOTER BEGIN --> 
+<noscript>
+<div style="display:inline;">
+<img height="1" width="1" style="border-style:none;" alt="" src="//googleads.g.doubleclick.net/pagead/viewthroughconversion/988168451/?value=0&amp;guid=ON&amp;script=0"/>
+</div>
+</noscript>
+<footer>
+  <div class="main-footer">
+      <div class="container clearfix">
+        <!--/.grid16-->
+      </div>
+    <!-- /.container --> 
+  </div>
+  <!-- /.main-footer -->
+  
+  
+  
+</footer>
+	
+  <!-- NEW FOOTER END --> 
+</div>
+<noscript>
+<div style="display:inline;">
+<img height="1" width="1" style="border-style:none;" alt="" src="http://www.googleadservices.com/pagead/conversion/1047463587/?label=dLWxCP3ogwIQo4288wM&amp;guid=ON&amp;script=0"/>
+</div>
+</noscript>	
+</body>
+</html>
