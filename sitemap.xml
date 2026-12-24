@@ -1,35 +1,239 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hostingservers.com.au/</loc>
+    <loc>https://uxagency.com.au/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://hostingservers.com.au/web-hosting.html</loc>
+    <loc>https://uxagency.com.au/services/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://hostingservers.com.au/features.html</loc>
+    <loc>https://uxagency.com.au/services/icon-design/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://hostingservers.com.au/support.html</loc>
+    <loc>https://uxagency.com.au/services/graphic-design/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://hostingservers.com.au/about.html</loc>
+    <loc>https://uxagency.com.au/services/logo-design/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://hostingservers.com.au/contact.html</loc>
+    <loc>https://uxagency.com.au/services/web-design/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://hostingservers.com.au/testimonials.html</loc>
+    <loc>https://uxagency.com.au/services/ux-training/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://hostingservers.com.au/terms-and-privacy.html</loc>
+    <loc>https://uxagency.com.au/services/ux-consulting/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/wordpress-cms/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/ux-writing/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/ux-copywriting/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/seo-and-sem/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/newsletter-design/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/ui-design/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/ux-talent/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/ux-design/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/animated-banners/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/microsites/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/user-testing/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/ux-research/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/infographics/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/app-design/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/ux-strategy/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/services/ai-for-ux-training/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/terms-and-conditions/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/folio/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/folio/lexx/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/folio/citibank/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/folio/commbank/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/folio/triiyo/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/folio/jshealth/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/folio/connectup/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/folio/telstra/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/folio/westpac/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/folio/clanz/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/folio/zip/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/folio/lyka/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/folio/wolfden/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/portfolio/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/portfolio/lexx/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/portfolio/citibank/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/portfolio/commbank/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/portfolio/triiyo/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/portfolio/jshealth/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/portfolio/connectup/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/portfolio/telstra/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/portfolio/westpac/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/portfolio/clanz/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/portfolio/zip/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/portfolio/lyka/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/portfolio/wolfden/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/brief/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/privacy-policy/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/news/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/understanding-the-ux-process/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/contact/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/about/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/uxa-launches-new-website/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://uxagency.com.au/ux-best-practices-in-2023/</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>

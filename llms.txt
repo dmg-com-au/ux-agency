@@ -1,12 +1,37 @@
-# Hosting Servers
+# UX Agency
 
-> Hosting Servers provides managed web hosting for Australian businesses: secure, unlimited storage, a 99.9% uptime guarantee, advanced security scans, free website transfer and 7-day support.
+> UX Agency is a Sydney-based UX design agency: UX strategy, UX research, UX/UI design, UX writing and user testing.
 
-## Pages
-- [Home](https://hostingservers.com.au/): Managed hosting plans overview (Starter $50/month, Business $75/month, Premium $200/month)
-- [Web Hosting](https://hostingservers.com.au/web-hosting.html): Hosting solutions and plans
-- [Features](https://hostingservers.com.au/features.html): Uptime, security, storage and support features
-- [Support](https://hostingservers.com.au/support.html): 7-day support
-- [About us](https://hostingservers.com.au/about.html): About Hosting Servers
-- [Testimonials](https://hostingservers.com.au/testimonials.html): Customer feedback
-- [Contact](https://hostingservers.com.au/contact.html): Enquiry form
+## Main pages
+- [Home](https://uxagency.com.au/)
+- [About](https://uxagency.com.au/about/)
+- [Services](https://uxagency.com.au/services/)
+- [UX Folio](https://uxagency.com.au/folio/)
+- [Portfolio](https://uxagency.com.au/portfolio/)
+- [News](https://uxagency.com.au/news/)
+- [Contact](https://uxagency.com.au/contact/)
+- [Send a digital brief](https://uxagency.com.au/brief/)
+
+## Services
+- [Icon Design](https://uxagency.com.au/services/icon-design/)
+- [Graphic Design](https://uxagency.com.au/services/graphic-design/)
+- [Logo Design](https://uxagency.com.au/services/logo-design/)
+- [Web Design](https://uxagency.com.au/services/web-design/)
+- [UX Training](https://uxagency.com.au/services/ux-training/)
+- [UX Consulting](https://uxagency.com.au/services/ux-consulting/)
+- [WordPress Websites](https://uxagency.com.au/services/wordpress-cms/)
+- [UX Writing](https://uxagency.com.au/services/ux-writing/)
+- [UX Copywriting](https://uxagency.com.au/services/ux-copywriting/)
+- [SEO and SEM](https://uxagency.com.au/services/seo-and-sem/)
+- [Newsletter Design](https://uxagency.com.au/services/newsletter-design/)
+- [UI Design](https://uxagency.com.au/services/ui-design/)
+- [UX Talent](https://uxagency.com.au/services/ux-talent/)
+- [UX Design](https://uxagency.com.au/services/ux-design/)
+- [Animated Banners](https://uxagency.com.au/services/animated-banners/)
+- [Microsites](https://uxagency.com.au/services/microsites/)
+- [User Testing](https://uxagency.com.au/services/user-testing/)
+- [UX Research](https://uxagency.com.au/services/ux-research/)
+- [Infographics](https://uxagency.com.au/services/infographics/)
+- [App Design](https://uxagency.com.au/services/app-design/)
+- [UX Strategy](https://uxagency.com.au/services/ux-strategy/)
+- [AI for UX Training](https://uxagency.com.au/services/ai-for-ux-training/)
