@@ -50,6 +50,7 @@
   var css = document.createElement('style');
   css.textContent = '.uxa-invalid{border-color:#dc3232 !important;box-shadow:0 0 0 1px #dc3232 !important}' +
     '.wpcf7 form .wpcf7-not-valid-tip{display:block;color:#ff6b6b;font-size:.9em;margin-top:4px}' +
+    '.uxa-optin{display:block;margin:10px 0 14px;font-size:14px;line-height:1.4;cursor:pointer;text-align:left}.uxa-optin input[type=checkbox]{width:auto !important;height:auto !important;display:inline-block !important;margin:0 8px 0 0 !important;vertical-align:middle;-webkit-appearance:checkbox;appearance:checkbox;opacity:1;position:static}' +
     '.mc4wp-form .mc4wp-response{margin-top:8px;font-size:.9em}.mc4wp-form .mc4wp-error p{color:#ff6b6b;margin:0}.mc4wp-form .mc4wp-success p{color:#7ed957;margin:0}';
   document.head.appendChild(css);
 
@@ -115,6 +116,7 @@
       }
       var payload = { page: location.pathname, website_url: '' };
       Object.keys(fields).forEach(function (k) { payload[k] = fields[k].el.value.trim(); });
+      var oi = form.querySelector('input[name="marketing_optin"]'); payload.marketing_optin = oi && oi.checked ? 'yes' : '';
       busy = true; if (submit) submit.disabled = true; status('submitting', isCf7 ? '' : 'Sending\u2026');
       fetch(API + '/api/' + kind, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j, code: r.status }; }); })
@@ -122,6 +124,7 @@
           if (!res.ok) throw new Error(res.j.error || ('Server error (' + res.code + '). Please try again.'));
           status('sent', kind === 'newsletter' ? 'Thank you, your sign-up request was successful!' : 'Thank you for your message. It has been sent.');
           Object.keys(fields).forEach(function (k) { fields[k].el.value = ''; fields[k].el.classList.remove('uxa-invalid', 'wpcf7-not-valid'); tip(k, ''); });
+          if (oi) oi.checked = false;
         })
         .catch(function (err) { status('failed', err.message || 'There was an error trying to send your message. Please try again later.'); })
         .then(function () { busy = false; if (submit) submit.disabled = false; });
@@ -130,4 +133,16 @@
 
   function init() { Array.prototype.forEach.call(document.querySelectorAll('form[data-uxa-form]'), setup); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* Footer copyright year: keeps "Copyright © UX Agency 20xx" current automatically (the static site has no PHP date()). */
+(function () {
+  function fixYear() {
+    var y = String(new Date().getFullYear());
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      if (/Copyright\s*\u00a9\s*UX Agency\s*\d{4}/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/(Copyright\s*\u00a9\s*UX Agency\s*)\d{4}/, '$1' + y);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixYear); else fixYear();
 })();

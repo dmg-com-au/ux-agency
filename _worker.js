@@ -20,7 +20,7 @@ const SCHEMA = `CREATE TABLE IF NOT EXISTS submissions (
   type TEXT NOT NULL CHECK (type IN ('contact','brief','newsletter')),
   name TEXT, email TEXT NOT NULL, phone TEXT, organization TEXT, message TEXT,
   page TEXT, ip TEXT, user_agent TEXT,
-  email_sent INTEGER NOT NULL DEFAULT 0, email_error TEXT,
+  email_sent INTEGER NOT NULL DEFAULT 0, email_error TEXT, mc_status TEXT, mc_error TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 )`;
 let schemaReady = false;
@@ -127,6 +127,42 @@ async function sendMail(env, { subject, text, html, replyTo }, connectFn) {
 }
 
 
+/* ---------------- Mailchimp ---------------- */
+async function md5hex(s) {
+  const d = await crypto.subtle.digest("MD5", new TextEncoder().encode(s));   // Workers support MD5 in WebCrypto
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+// Adds/updates the person in the Mailchimp audience (PUT = create or update) and tags where they came from.
+async function mailchimpSync(env, kind, f, optin) {
+  if (!env.MC_API_KEY || !env.MC_AUDIENCE_ID) return { status: "not configured" };
+  if (kind !== "newsletter" && env.MC_REQUIRE_CONSENT !== "0" && !optin) return { status: "skipped (no consent ticked)" };
+  const dc = env.MC_SERVER_PREFIX || String(env.MC_API_KEY).split("-")[1];
+  if (!dc) throw new Error("Mailchimp server prefix missing: set MC_SERVER_PREFIX (e.g. us21)");
+  const email = f.email.trim().toLowerCase();
+  const url = `https://${dc}.api.mailchimp.com/3.0/lists/${encodeURIComponent(env.MC_AUDIENCE_ID)}/members/${await md5hex(email)}`;
+  const headers = { Authorization: "Basic " + btoa("uxagency:" + env.MC_API_KEY), "content-type": "application/json" };
+  const parts = (f.name || "").trim().split(/\s+/).filter(Boolean);
+  const merge = {};
+  if (parts[0]) merge.FNAME = parts[0];
+  if (parts.length > 1) merge.LNAME = parts.slice(1).join(" ");
+  if (f.phone) merge.PHONE = f.phone;
+  if (f.organization) merge.COMPANY = f.organization;
+  const base = { email_address: email, status_if_new: env.MC_DOUBLE_OPT_IN === "1" ? "pending" : "subscribed" };
+  const put = (m) => fetch(url, { method: "PUT", headers, body: JSON.stringify({ ...base, merge_fields: m }) });
+  let r = await put(merge), note = "";
+  if (r.status === 400 && (merge.PHONE || merge.COMPANY)) {   // phone format / missing COMPANY field: retry with the basics so the contact is still added
+    const basic = { ...merge }; delete basic.PHONE; delete basic.COMPANY;
+    const r2 = await put(basic);
+    if (r2.ok) { r = r2; note = " (phone/organisation not saved: check the audience fields in Mailchimp)"; }
+  }
+  if (!r.ok) throw new Error(`Mailchimp ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  const member = await r.json().catch(() => ({}));
+  const tag = { newsletter: env.MC_TAG_NEWSLETTER || "Website - Newsletter", contact: env.MC_TAG_CONTACT || "Website - Contact", brief: env.MC_TAG_BRIEF || "Website - Brief" }[kind];
+  const t = await fetch(url + "/tags", { method: "POST", headers, body: JSON.stringify({ tags: [{ name: tag, status: "active" }] }) });
+  if (!t.ok) throw new Error(`Mailchimp tag ${t.status}: ${(await t.text()).slice(0, 200)}`);
+  return { status: (member.status || "ok") + note };
+}
+
 /* ---------------- Request handling ---------------- */
 async function readBody(request) {
   const type = request.headers.get("content-type") || "";
@@ -174,6 +210,7 @@ async function handleSubmission(request, env, kind) {
     phone: stripTags(parsed.raw.phone).slice(0, 30), organization: stripTags(parsed.raw.organization).slice(0, 200),
     message: stripTags(parsed.raw.message).slice(0, 5000),
   };
+  const optin = /^(1|yes|on|true|y)$/i.test(String(parsed.raw.marketing_optin || ""));
   const bad = validate(kind, f);
   if (bad) return fail(400, bad, "err");
 
@@ -198,7 +235,7 @@ async function handleSubmission(request, env, kind) {
 
   const label = kind === "brief" ? "New project brief" : kind === "newsletter" ? "New newsletter subscriber" : "Website contact enquiry";
   const subject = kind === "brief" ? `New Project Brief from ${f.name}` : kind === "newsletter" ? `New Newsletter Subscriber: ${f.email}` : `Website Contact Enquiry from ${f.name}`;
-  const rows = [["Name", f.name], ["Email", f.email], ["Phone", f.phone], ["Organisation", f.organization], ["Message", f.message], ["Page", page], ["IP", ip]].filter(([, v]) => v);
+  const rows = [["Name", f.name], ["Email", f.email], ["Phone", f.phone], ["Organisation", f.organization], ["Message", f.message], ["Newsletter opt-in", kind !== "newsletter" && optin ? "Yes" : ""], ["Page", page], ["IP", ip]].filter(([, v]) => v);
   const text = `${label}\n\n` + rows.map(([k, v]) => `${k}: ${v}`).join("\n");
   const html = `<h2>${esc(label)}</h2><table cellpadding="6" style="border-collapse:collapse">` +
     rows.map(([k, v]) => `<tr><td style="border:1px solid #ddd"><b>${k}</b></td><td style="border:1px solid #ddd">${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("") + "</table>";
@@ -215,9 +252,24 @@ async function handleSubmission(request, env, kind) {
     if (id) await env.DB.prepare("UPDATE submissions SET email_sent = ?, email_error = ? WHERE id = ?").bind(notified ? 1 : 0, notified ? null : mailError.slice(0, 500), id).run();
   } catch (e) { console.error("D1 update failed:", e && e.message || e); }
 
+  let mcStatus = "", mcError = "";
+  if (env.MC_API_KEY && env.MC_AUDIENCE_ID) {
+    try {
+      const res = await Promise.race([
+        mailchimpSync(env, kind, f, optin),
+        new Promise((_, rej) => setTimeout(() => rej(new Error("Mailchimp timed out after 10s")), 10000)),
+      ]);
+      mcStatus = res.status;
+    } catch (e) { mcStatus = "error"; mcError = String((e && e.message) || e).slice(0, 500); console.error("Mailchimp failed:", mcError); }
+    try {
+      if (id) await env.DB.prepare("UPDATE submissions SET mc_status = ?, mc_error = ? WHERE id = ?").bind(mcStatus, mcError || null, id).run();
+    } catch (e) { console.error("D1 mailchimp update failed (run schema-update-mailchimp.sql once):", e && e.message || e); }
+  }
+
   if (wantsHtml) return redirect("ok");
   const out = { ok: true, notified };
   if (!notified && env.DEBUG === "1") out.mailError = mailError;
+  if (env.DEBUG === "1" && mcStatus) { out.mailchimp = mcStatus; if (mcError) out.mailchimpError = mcError; }
   return J(out);
 }
 
@@ -226,7 +278,8 @@ async function api(request, env, path) {
   if (path === "/api/health") {
     const r = { worker: "ok", d1_binding: !!env.DB, d1_table: null,
       email_provider: env.SMTP_USER && env.SMTP_PASS ? "smtp" : env.RESEND_API_KEY ? "resend" : env.EMAIL ? "send_email-binding" : "none",
-      notify_to: env.NOTIFY_TO || env.TO_EMAIL || "(default hello@UXagency.com.au)" };
+      notify_to: env.NOTIFY_TO || env.TO_EMAIL || "(default hello@UXagency.com.au)",
+      mailchimp: env.MC_API_KEY && env.MC_AUDIENCE_ID ? "configured" : "not configured" };
     if (env.DB) { try { await env.DB.prepare(SCHEMA).run(); const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM submissions").first(); r.d1_table = "ok"; r.rows = c.n; } catch (e) { r.d1_table = "ERROR: " + (e.message || e); } }
     return J(r);
   }
